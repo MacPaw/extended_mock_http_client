@@ -1,5 +1,7 @@
 # ExtendedMockHttpClient
 
+![Extended Mock HTTP Client](.github/header.png)
+
 | Version | Build Status | Code Coverage |
 |:---------:|:-------------:|:-----:|
 | `master`| [![CI][master Build Status Image]][master Build Status] | [![Coverage Status][master Code Coverage Image]][master Code Coverage] |
