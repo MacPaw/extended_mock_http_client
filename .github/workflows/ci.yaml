@@ -39,7 +39,7 @@ jobs:
                   key: ${{ matrix.php }}-${{ matrix.symfony-versions }}
 
             - name: Setup PHP
-              uses: shivammathur/setup-php@v2
+              uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
               with:
                   php-version: ${{ matrix.php }}
                   coverage: ${{ matrix.coverage }}
@@ -82,7 +82,7 @@ jobs:
               if: matrix.coverage == 'xdebug'
 
             - name: Run codecov
-              uses: codecov/codecov-action@v1
+              uses: codecov/codecov-action@29386c70ef20e286228c72b668a06fd0e8399192 # v1.5.2
               if: matrix.coverage == 'xdebug'
               with:
                   file: './coverage.xml'
