@@ -50,12 +50,12 @@ class ExtendedMockHttpClient implements HttpClientInterface, ResettableInterface
     }
 
     public function createFixture(
-        string $method = null,
-        string $url = null,
-        string $body = null,
-        array $headers = null,
-        int $responseCode = null,
-        string $responseBody = null
+        ?string $method = null,
+        ?string $url = null,
+        ?string $body = null,
+        ?array $headers = null,
+        ?int $responseCode = null,
+        ?string $responseBody = null
     ): HttpFixture {
         $builder = $this->httpFixtureBuilderFactory->create();
 
@@ -119,7 +119,7 @@ class ExtendedMockHttpClient implements HttpClientInterface, ResettableInterface
         );
     }
 
-    public function stream($responses, float $timeout = null): ResponseStreamInterface
+    public function stream($responses, ?float $timeout = null): ResponseStreamInterface
     {
         if ($responses instanceof ResponseInterface) {
             $responses = [$responses];
