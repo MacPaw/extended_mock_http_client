@@ -8,7 +8,7 @@ use Throwable;
 
 class ExtendedMockHttpClientParameterizedException extends AbstractExtendedMockHttpClientException
 {
-    public function __construct(string $message, array $parameters = [], int $code = 0, Throwable $previous = null)
+    public function __construct(string $message, array $parameters = [], int $code = 0, ?Throwable $previous = null)
     {
         $parametersAsString = '';
         foreach ($parameters as $key => $value) {
