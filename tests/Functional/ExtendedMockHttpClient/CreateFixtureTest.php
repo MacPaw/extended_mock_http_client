@@ -70,4 +70,61 @@ class CreateFixtureTest extends AbstractExtendedMockHttpClientTestCase
 
         $this->client->request('GET', 'https://test.test');
     }
+
+    public function testWithQueryMatchesExpectedFixture(): void
+    {
+        $this->client->addFixture($this->client->createFixture(
+            'GET',
+            'https://test.test/users?page=1&email=a%40b.com',
+            null,
+            null,
+            200,
+            'page-1'
+        ));
+        $this->client->addFixture($this->client->createFixture(
+            'GET',
+            'https://test.test/users?page=2&email=a%40b.com',
+            null,
+            null,
+            200,
+            'page-2'
+        ));
+
+        $response = $this->client->request('GET', 'https://test.test/users?email=a%40b.com&page=2');
+
+        self::assertEquals(200, $response->getStatusCode());
+        self::assertEquals('page-2', $response->getContent());
+    }
+
+    public function testWithQueryFailsOnDifferentQuery(): void
+    {
+        $this->client->addFixture($this->client->createFixture(
+            'GET',
+            'https://test.test/users?page=1',
+            null,
+            null,
+            200,
+            'page-1'
+        ));
+
+        $this->expectException(NotFountSuitableFixtureException::class);
+
+        $this->client->request('GET', 'https://test.test/users?page=2');
+    }
+
+    public function testWithQueryFailsOnExtraQueryParameter(): void
+    {
+        $this->client->addFixture($this->client->createFixture(
+            'GET',
+            'https://test.test/users?page=1',
+            null,
+            null,
+            200,
+            'page-1'
+        ));
+
+        $this->expectException(NotFountSuitableFixtureException::class);
+
+        $this->client->request('GET', 'https://test.test/users?page=1&extra=1');
+    }
 }

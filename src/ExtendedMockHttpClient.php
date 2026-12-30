@@ -66,7 +66,11 @@ class ExtendedMockHttpClient implements HttpClientInterface, ResettableInterface
         if (is_string($url)) {
             $query = parse_url($url, PHP_URL_QUERY);
             if (is_string($query)) {
-                $builder->request($builder->url($url));
+                parse_str($query, $queryAsArray);
+                $builder->request($builder->query($builder->queryToArray(
+                    $builder->arrayContain($queryAsArray),
+                    $builder->arrayCount(count($queryAsArray))
+                )));
             }
 
             [$url] = explode('?', $url);
